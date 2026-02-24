@@ -1,0 +1,322 @@
+:root {
+    /* Primary */
+    --red400: hsl(0, 100%, 66%); /* input errors */
+    --gradient: linear-gradient(
+        90deg,
+        rgba(100, 72, 254, 1) 0%,
+        rgba(96, 5, 148, 1) 100%
+    );
+
+    /* Neutral */
+    --white: hsl(0, 100%, 100%);
+    --gray200: hsl(270, 3%, 87%);
+    --gray400: hsl(212, 12%, 71%);
+    --purple950: hsl(278, 68%, 11%);
+}
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+input[type="number"] {
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: "Space Grotesk", sans-serif;
+    font-weight: 500;
+}
+
+body {
+    display: grid;
+    grid-template-columns: 450px 1fr;
+}
+
+aside {
+    background-image: url("./images/bg-main-desktop.png");
+    background-repeat: no-repeat;
+    background-size: cover;
+    height: 100vh;
+    position: relative;
+    display: grid;
+    padding: 0 20px;
+
+    & > .cards {
+        width: 470px;
+        height: fit-content;
+        display: grid;
+        gap: 20px;
+        position: absolute;
+        top: 50%;
+        left: 90%;
+        transform: translate(-50%, -50%);
+
+        & > div {
+            width: 400px;
+            height: 220px;
+            background-repeat: no-repeat;
+            background-size: contain;
+            color: var(--white);
+        }
+
+        & > .card-front {
+            background-image: url("./images/bg-card-front.png");
+            padding: 20px;
+            display: grid;
+            align-content: space-between;
+
+            & > .card-info {
+                font-size: 0.8rem;
+                letter-spacing: 1px;
+
+                & > h1 {
+                    font-size: 28px;
+                }
+
+                & > div {
+                    margin-top: 25px;
+                    display: flex;
+                    justify-content: space-between;
+                }
+            }
+        }
+
+        & > .card-back {
+            letter-spacing: 3px;
+            background-image: url("./images/bg-card-back.png");
+            justify-self: end;
+            position: relative;
+
+            & > .cvc-result {
+                position: absolute;
+                top: 50%;
+                right: 50px;
+                transform: translateY(-60%);
+            }
+        }
+    }
+}
+
+button {
+    width: 100%;
+    height: 50px;
+    font-size: 1rem;
+    color: var(--white);
+    background-color: var(--purple950);
+    border: none;
+    outline: none;
+    border-radius: 8px;
+    letter-spacing: 1px;
+    cursor: pointer;
+}
+
+main {
+    display: grid;
+    place-items: center;
+    padding: 50px 0 50px 200px;
+
+    & > form {
+        display: grid;
+        gap: 30px;
+        width: 100%;
+        max-width: 450px;
+
+        & > .input-row {
+            display: grid;
+            position: relative;
+        }
+
+        & label {
+            display: block;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+        }
+
+        & input {
+            width: 100%;
+            height: 50px;
+            font-size: 1rem;
+            padding: 0 20px;
+            border: 1px solid var(--gray200);
+            outline: none;
+            border-radius: 5px;
+
+            &#card-number {
+                letter-spacing: 2px;
+            }
+
+            &.error {
+                border-color: var(--red400);
+            }
+
+            &::placeholder {
+                color: var(--gray400);
+                letter-spacing: 2px;
+            }
+
+            &:focus:not(&.error) {
+                border-color: var(--purple950);
+            }
+        }
+
+        & .error-msg,
+        & .position {
+            color: var(--red400);
+            font-size: 0.75rem;
+            position: absolute;
+            bottom: -15px;
+        }
+
+        & > :nth-child(3) {
+            display: grid;
+            grid-template-columns: 1fr 200px;
+            gap: 20px;
+
+            & > .exp-date {
+                & > .m-y {
+                    display: flex;
+                    gap: 10px;
+
+                    & > input {
+                        width: 100%;
+                    }
+                }
+            }
+        }
+
+        &.hide-box {
+            display: none;
+        }
+    }
+
+    & > .success-box {
+        display: none;
+        gap: 30px;
+        width: 100%;
+        max-width: 350px;
+        justify-items: center;
+
+        &.display-box {
+            display: grid;
+        }
+    }
+}
+
+@media screen and (max-width: 1260px) {
+    body {
+        grid-template-columns: 1fr;
+    }
+
+    aside {
+        background-image: url("./images/bg-main-mobile.png");
+        height: 350px;
+        justify-items: center;
+        align-items: end;
+
+        & > .cards {
+            width: 400px;
+            height: fit-content;
+            display: flex;
+            flex-direction: column-reverse;
+            gap: unset;
+            position: absolute;
+            transform: unset;
+            inset: unset;
+            height: 300px;
+            bottom: -60px;
+
+            & > div {
+                width: 340px;
+                height: 190px;
+            }
+
+            & > .card-front {
+                z-index: 2;
+                left: 0;
+
+                & > .card-info {
+                    & > h1 {
+                        font-size: 25px;
+                    }
+
+                    & > div {
+                        display: flex;
+                        justify-content: space-between;
+                    }
+                }
+            }
+
+            & > .card-back {
+                position: absolute;
+                top: 0;
+                align-self: flex-end;
+            }
+        }
+    }
+
+    main {
+        padding: 100px 20px 70px 20px;
+    }
+}
+
+@media screen and (max-width: 440px) {
+    aside {
+        & > .cards {
+            width: 90.9%;
+
+            & > div {
+                background-size: 100% 100%;
+            }
+
+            & > .card-front {
+                & > .card-info {
+                    & > h1 {
+                        font-size: 20px;
+                    }
+                }
+            }
+        }
+    }
+
+    main {
+        padding: 100px 20px 70px 20px;
+
+        & > form {
+            & > :nth-child(3) {
+                grid-template-columns: 1fr 125px;
+            }
+        }
+    }
+}
+
+@media screen and (max-width: 375px) {
+    aside {
+        & > .cards {
+            & > div {
+                width: 100%;
+            }
+        }
+    }
+}
+
+@media screen and (max-width: 330px) {
+    main {
+        & > form {
+            & label,
+            & input {
+                font-size: 0.7rem;
+            }
+
+            & input {
+                padding: 0 10px;
+            }
+        }
+    }
+}

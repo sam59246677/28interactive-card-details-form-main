@@ -1,51 +1,87 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Card</title>
 
-  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
-  
-  <title>Frontend Mentor | Interactive card details form</title>
-
-  <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
-  <style>
-    .attribution { font-size: 11px; text-align: center; }
-    .attribution a { color: hsl(228, 45%, 44%); }
-  </style>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
 </head>
+
 <body>
+    <aside>
+        <div class="cards">
+            <div class="card-front">
+                <img src="./images/card-logo.svg" alt="card logo">
 
-  0000 0000 0000 0000
-  Jane Appleseed
-  00/00
+                <div class="card-info">
+                    <h1>0000 0000 0000 0000</h1>
 
-  000
+                    <div>
+                        <p class="name-result">JANE APPLESEED</p>
+                        <p><span class="month-result">00</span>/<span class="year-result">00</span></p>
+                    </div>
+                </div>
+            </div>
+            <div class="card-back">
+                <p class="cvc-result">000</p>
+            </div>
+        </div>
+    </aside>
 
-  Cardholder Name
-  e.g. Jane Appleseed
+    <main>
+        <form action="#" method="post">
+            <div class="input-row">
+                <label for="name">CARDHOLDER NAME</label>
+                <input type="text" name="name" id="name" placeholder="e.g. Jane Appleseed" maxlength="20">
+                <p></p>
+            </div>
 
-  Card Number
-  e.g. 1234 5678 9123 0000
+            <div class="input-row">
+                <label for="card-number">CARD NUMBER</label>
+                <input type="text" name="card-number" id="card-number" placeholder="e.g. 1234 5678 9123 0000"
+                    maxlength="19">
+                <p></p>
+            </div>
 
-  Exp. Date (MM/YY)
-  MM
-  YY
+            <div class="input-row">
+                <div class="exp-date">
+                    <label for="month">EXP. DATE (MM/YY)</label>
+                    <div class="m-y">
+                        <input type="number" name="month" id="month" placeholder="MM">
+                        <input type="number" name="year" id="year" placeholder="YY">
+                        <p class="position"></p>
+                    </div>
+                </div>
 
-  CVC
-  e.g. 123
+                <div class="cvc-field">
+                    <label for="cvc">CVC</label>
+                    <input type="number" name="cvc" id="cvc" placeholder="e.g. 123">
+                    <p></p>
+                </div>
+            </div>
 
-  Confirm
+            <button type="submit">Confirm</button>
+        </form>
 
-  <!-- Completed state start -->
+        <div class="success-box">
+            <img src="./images/icon-complete.svg" alt="complete icon">
 
-  Thank you!
-  We've added your card details
-  Continue
-  
-  <div class="attribution">
-    Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank">Frontend Mentor</a>. 
-    Coded by <a href="#">Your Name Here</a>.
-  </div>
+            <h1>THANK YOU!</h1>
+
+            <p>
+                We have your card details
+            </p>
+
+            <button type="button" class="success-btn">Continue</button>
+        </div>
+    </main>
+
+    <script src="script.js" defer></script>
 </body>
+
 </html>
